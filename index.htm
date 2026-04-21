@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="src/output.css" rel="stylesheet" />
+  <title>Giriş Portalı</title>
+</head>
+<body class="bg-[#eef2f3]">
+    <div class="border-0 shadow-2xl rounded-2xl bg-white flex flex-col gap-5 w-80 mx-auto my-60 p-10">
+        <h2 class="text-center text-xl font-bold">Giriş Portalı</h2>
+        <input id="email" class="border rounded-[8px] border-[#dddddd] outline-[#007aff] w-full p-1" type="email" placeholder="Daxil olun" />
+        <input id="pass" class="border rounded-[8px] border-[#dddddd] outline-[#007aff] w-full p-1" type="password" placeholder="Şifrəniz" />
+        <button onclick="check()" class="border rounded-[8px] text-white bg-[#007aff] w-full p-1">Giriş Et</button>
+        <p id="msj"></p>
+    </div>
+
+    <script>
+    const users = [
+        { email: "rahime@gmail.com", password: "rahime123" },
+        { email: "sema@gmail.com", password: "sema123" },
+        { email: "ilahe@gmail.com", password: "ilahe123" },
+        { email: "beyim123", password: "143" }
+    ];
+
+    function check() {
+        let email = document.getElementById("email").value;
+        let pass = document.getElementById("pass").value;
+        let msj = document.getElementById("msj");
+
+        if (!email.includes("@")) {
+            msj.innerHTML = "Tip Xətası, düzgün giriş edin!";
+            msj.style.color = "red";
+            return; 
+        }
+
+        if (pass.length < 6) {
+            msj.innerHTML = "Şifrə 6 simvoldan ibarət olmalıdır!";
+            msj.style.color = "red";
+            return; 
+        }
+        
+        let findUser = users.find(u => u.email === email && u.password === pass);
+
+        if (findUser) {
+            msj.innerHTML = "Giriş uğurludur! Sistemə xoş gəldiniz.";
+            msj.style.color = "green";
+        } else {
+            msj.innerHTML = "Tapılmadı: Email və ya şifrə yanlışdır!";
+            msj.style.color = "red";
+        }
+    }
+</script>
+</body>
+</html>
